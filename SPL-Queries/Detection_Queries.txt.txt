@@ -1,0 +1,54 @@
+1. Failed Login Detection – Event ID 4625
+index=main sourcetype="WinEventLog:Security" EventCode=4625
+| stats count AS "Failed Login Attempts" by Account_Name
+| sort -count
+
+
+2. Successful Login Monitoring – Event ID 4624
+index=main sourcetype="WinEventLog:Security" EventCode=4624
+| stats count AS "Successful Logins" by Account_Name
+| sort -count
+
+
+3. Repeated Failed Login Detection
+index=main sourcetype="WinEventLog:Security" EventCode=4625
+| bin _time span=5m
+| stats count AS Failed_Attempts by Account_Name _time
+| where Failed_Attempts >= 5
+
+
+4. Account Enumeration – Event ID 4798
+index=main sourcetype="WinEventLog:Security" EventCode=4798
+| stats count AS "Account Enumeration Events" by Account_Name
+
+
+5. Privileged Activity – Event ID 4672
+index=main sourcetype="WinEventLog:Security" EventCode=4672
+| stats count AS "Privileged Activities" by Account_Name
+
+
+6. Failed Login Trend
+index=main sourcetype="WinEventLog:Security" EventCode=4625
+| timechart span=1h count AS Failed_Logins
+
+
+7. Successful Login Trend
+index=main sourcetype="WinEventLog:Security" EventCode=4624
+| timechart span=1h count AS Successful_Logins
+
+
+8. Security Event Overview
+index=main sourcetype="WinEventLog:Security"
+| stats count by EventCode
+| sort -count
+
+
+9. Failed Login Source IP Analysis
+index=main sourcetype="WinEventLog:Security" EventCode=4625
+| stats count by Source_Network_Address
+| sort -count
+
+
+10. Security Activity Over Time
+index=main sourcetype="WinEventLog:Security"
+| timechart span=1h count by EventCode

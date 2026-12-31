@@ -1,0 +1,84 @@
+# Windows SOC Threat Detection Dashboard Using Splunk
+
+## 1. Project Introduction
+
+This project demonstrates a practical Security Operations Center (SOC) monitoring environment using Splunk Enterprise. The main objective is to monitor Windows Security Event Logs, identify suspicious activities, and visualize security events through a centralized dashboard.
+
+## 2. Project Objectives
+
+- Monitor Windows security events.
+- Detect failed and successful login activities.
+- Monitor account enumeration activities.
+- Identify privileged account activities.
+- Analyze security event trends.
+- Build a visual SOC monitoring dashboard.
+
+## 3. Tools and Technologies Used
+
+- Splunk Enterprise
+- Splunk Universal Forwarder
+- Windows 11
+- Windows Security Event Logs
+- Search Processing Language (SPL)
+
+## 4. Log Collection and Configuration
+
+Splunk Enterprise was installed on the Windows system.
+
+Splunk Universal Forwarder was configured to collect Windows Security Event Logs and forward them to Splunk Enterprise.
+
+The following configuration details were used:
+
+- Index: main
+- Sourcetype: WinEventLog:Security
+- Receiving Port: 9997
+
+Security events were collected and analyzed using SPL queries.
+
+## 5. Security Event IDs Monitored
+
+- Event ID 4624 – Successful Logon
+- Event ID 4625 – Failed Logon
+- Event ID 4672 – Special Privileges Assigned
+- Event ID 4798 – User's Local Group Membership Enumeration
+
+## 6. Detection and Monitoring Use Cases
+
+1. Failed Login Detection
+2. Successful Login Monitoring
+3. Repeated Failed Login Detection
+4. Account Enumeration Activity
+5. Privileged Activity Monitoring
+6. Failed Login Trend Analysis
+7. Successful Login Trend Analysis
+8. Windows Security Event Overview
+9. Failed Login Source IP Analysis
+10. Security Activity Over Time
+
+## 7. Dashboard Development
+
+A Splunk dashboard was created to display Windows security monitoring results.
+
+The dashboard contains visual panels for monitoring authentication activities, account enumeration, privileged activities, and security event trends.
+
+SPL queries were used to generate the results and visualizations.
+
+## 8. Learning Outcomes
+
+Through this project, I gained practical experience in:
+
+- SIEM monitoring using Splunk.
+- Windows Security Event Log analysis.
+- SPL query writing.
+- Monitoring authentication activities.
+- Understanding common security event IDs.
+- Creating SOC dashboards.
+- Basic security event investigation.
+
+## 9. Conclusion
+
+This project helped me understand how a SIEM platform collects, analyzes, and visualizes security events in a SOC environment.
+
+It provided hands-on experience with Splunk, Windows log monitoring, and basic threat detection techniques.
+
+**Project Status:** Completed as a hands-on cybersecurity learning project.
